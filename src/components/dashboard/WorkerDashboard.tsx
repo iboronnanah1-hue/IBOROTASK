@@ -247,7 +247,7 @@ export const WorkerDashboard: React.FC<WorkerDashboardProps> = ({
             <StatCard
               label="Available Tasks"
               value={String(availableTasks.length)}
-              helperText="Catalog preview listings (₦20)"
+              helperText="Open marketplace tasks (₦20)"
               icon={Briefcase}
               accent="emerald"
             />
@@ -356,8 +356,8 @@ export const WorkerDashboard: React.FC<WorkerDashboardProps> = ({
                 Available Tasks Marketplace
               </h1>
               <p className="text-sm text-[#718096] mt-1">
-                Catalog preview listings showing standard task instructions and
-                exact ₦20 rewards.
+                Browse active advertiser tasks with clear instructions and exact
+                ₦20 rewards.
               </p>
             </div>
             <div className="relative w-full sm:w-72">
@@ -400,75 +400,81 @@ export const WorkerDashboard: React.FC<WorkerDashboardProps> = ({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-            {filteredTasks.map((task) => (
-              <article
-                key={task.id}
-                className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-slate-300 transition-colors"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#718096]">
-                    <span>{task.categoryName}</span>
-                    <span className="font-mono font-bold text-[#0D9668] text-sm tabular-nums">
-                      {formatNaira(task.rewardNgn)}
-                    </span>
-                  </div>
-
-                  <h2 className="font-display text-base font-bold text-[#102A43] leading-snug">
-                    {task.title}
-                  </h2>
-
-                  <p className="text-sm text-[#243447] leading-relaxed">
-                    {task.description}
-                  </p>
-
-                  <div className="text-xs text-[#718096] space-y-1.5 pt-2 border-t border-slate-100">
-                    <div className="flex items-center justify-between">
-                      <span>Estimated time</span>
-                      <span className="font-semibold text-[#102A43] tabular-nums">
-                        {task.estimatedMinutes} mins
-                      </span>
-                    </div>
-                    <div>
-                      <span className="font-semibold text-[#102A43]">
-                        Requirements:{' '}
-                      </span>
-                      <span>{task.requirements.join(' · ')}</span>
-                    </div>
-                    {task.isPreviewListing && (
-                      <div className="text-[11px] text-[#718096]">
-                        Catalog Preview Listing · Deadline {task.deadline}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setDetailTask(task)}
-                    className="py-2.5 px-3 rounded-lg border border-slate-200 text-xs font-semibold text-[#102A43] hover:border-[#102A43] transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    View Details
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenStartTask(task)}
-                    className="py-2.5 px-3 rounded-lg bg-[#0D9668] hover:bg-[#0A7B55] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    Start Task
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {filteredTasks.length === 0 && (
+          {availableTasks.length === 0 ? (
+            <EmptyState
+              icon={Briefcase}
+              title="No tasks available yet. Please check back later."
+              description="Approved microtasks published by advertisers will appear here automatically when available."
+            />
+          ) : filteredTasks.length === 0 ? (
             <EmptyState
               icon={Search}
               title="No matching tasks found"
               description="Try clearing your search filter or switching to All Categories."
             />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              {filteredTasks.map((task) => (
+                <article
+                  key={task.id}
+                  className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-slate-300 transition-colors"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#718096]">
+                      <span>{task.categoryName}</span>
+                      <span className="font-mono font-bold text-[#0D9668] text-sm tabular-nums">
+                        {formatNaira(task.rewardNgn)}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-base font-bold text-[#102A43] leading-snug">
+                      {task.title}
+                    </h2>
+
+                    <p className="text-sm text-[#243447] leading-relaxed">
+                      {task.description}
+                    </p>
+
+                    <div className="text-xs text-[#718096] space-y-1.5 pt-2 border-t border-slate-100">
+                      <div className="flex items-center justify-between">
+                        <span>Estimated time</span>
+                        <span className="font-semibold text-[#102A43] tabular-nums">
+                          {task.estimatedMinutes} mins
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-semibold text-[#102A43]">
+                          Requirements:{' '}
+                        </span>
+                        <span>{task.requirements.join(' · ')}</span>
+                      </div>
+                      {task.isPreviewListing && (
+                        <div className="text-[11px] text-[#718096]">
+                          Catalog Preview Listing · Deadline {task.deadline}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setDetailTask(task)}
+                      className="py-2.5 px-3 rounded-lg border border-slate-200 text-xs font-semibold text-[#102A43] hover:border-[#102A43] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      View Details
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenStartTask(task)}
+                      className="py-2.5 px-3 rounded-lg bg-[#0D9668] hover:bg-[#0A7B55] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      Start Task
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
           )}
         </div>
       )}

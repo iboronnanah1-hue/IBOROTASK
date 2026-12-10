@@ -6,10 +6,7 @@ import { WorkerDashboard } from './components/dashboard/WorkerDashboard';
 import { SupabaseDiagnosticView } from './components/diagnostics/SupabaseDiagnosticView';
 import { AuthModal } from './components/public/AuthModal';
 import { HomePage } from './components/public/HomePage';
-import {
-  INITIAL_PRICE_LIST,
-  PREVIEW_MARKETPLACE_TASKS,
-} from './data/pricingCatalog';
+import { INITIAL_PRICE_LIST } from './data/pricingCatalog';
 import { isSupabaseConfigured, supabase } from './lib/supabaseClient';
 import {
   AuthenticatedProfile,
@@ -407,7 +404,7 @@ export default function App() {
           userName={authProfile.fullName}
           userEmail={authProfile.email}
           wallet={session.wallet}
-          availableTasks={PREVIEW_MARKETPLACE_TASKS}
+          availableTasks={[]}
           submissions={session.submissions}
           withdrawals={session.withdrawals}
           onSubmitTaskProof={handleWorkerSubmitProof}
